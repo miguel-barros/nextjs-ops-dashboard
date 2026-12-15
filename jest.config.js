@@ -1,1 +1,8 @@
-module.exports = { testEnvironment: "jsdom", setupFilesAfterEnv: ["@testing-library/jest-dom"] };
+const nextJest = require("next/jest");
+
+const createJestConfig = nextJest({ dir: "./" });
+
+module.exports = createJestConfig({
+  testEnvironment: "jsdom",
+  setupFilesAfterEnv: ["@testing-library/jest-dom"],
+});
